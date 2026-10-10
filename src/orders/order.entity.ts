@@ -28,7 +28,7 @@ export class Order {
   @Column({ type: "integer" })
   total: number;
 
-  @Column({ type: "simple-enum", enum: ["MENUNGGU", "DIPROSES", "SELESAI", "BATAL"], default: "MENUNGGU" })
+  @Column({ type: "varchar", length: 20, default: "MENUNGGU" })
   status: OrderStatus;
 
   @OneToMany(() => OrderItem, (item) => item.order, { cascade: true })
