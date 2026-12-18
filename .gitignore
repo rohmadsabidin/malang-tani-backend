@@ -1,5 +1,3 @@
-node_modules
-dist
-*.sqlite
-*.sqlite-journal
+/target/
 .env
+docs/neon.txt
