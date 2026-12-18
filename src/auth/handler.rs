@@ -1,11 +1,11 @@
 use super::{
-    MAX_PASSWORD, MAX_USERNAME, dummy_hash,
-    model::{Claims, LoginRequest, LoginResponse, UserRow, UserView},
-    sign_token, verify_password,
+    model::{Claims, LoginRequest, LoginResponse, MAX_PASSWORD, MAX_USERNAME, UserRow, UserView},
+    password::{dummy_hash, verify_password},
+    token::sign_token,
 };
 use crate::{
-    AppState,
     error::{AppError, AppResult},
+    state::AppState,
     util::ApiJson,
 };
 use axum::{Extension, Json, extract::State};

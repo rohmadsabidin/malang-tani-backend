@@ -42,16 +42,16 @@ impl Config {
 
         let admin = match (env::var("ADMIN_USERNAME"), env::var("ADMIN_PASSWORD")) {
             (Ok(username), Ok(password)) if !username.trim().is_empty() && !password.is_empty() => {
-                if password.len() < 8 || password.chars().count() > crate::auth::MAX_PASSWORD {
+                if password.len() < 8 || password.chars().count() > crate::auth::model::MAX_PASSWORD {
                     return Err(format!(
                         "ADMIN_PASSWORD harus 8-{} karakter.",
-                        crate::auth::MAX_PASSWORD
+                        crate::auth::model::MAX_PASSWORD
                     ));
                 }
-                if username.trim().chars().count() > crate::auth::MAX_USERNAME {
+                if username.trim().chars().count() > crate::auth::model::MAX_USERNAME {
                     return Err(format!(
                         "ADMIN_USERNAME maksimal {} karakter.",
-                        crate::auth::MAX_USERNAME
+                        crate::auth::model::MAX_USERNAME
                     ));
                 }
                 Some(AdminSeed {

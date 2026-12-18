@@ -1,8 +1,8 @@
 use super::model::{CreateProduct, DEFAULT_EMOJI, ListQuery, Product, ProductRow, UpdateProduct};
 use crate::{
-    AppState,
     auth::middleware::MaybeAdmin,
     error::{AppError, AppResult},
+    state::AppState,
     util::{ApiJson, ApiPath, ApiQuery, non_negative, opt_len, require_len, slugify, to_i32},
 };
 use axum::{Json, extract::State, http::StatusCode};

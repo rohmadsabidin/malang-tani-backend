@@ -20,8 +20,8 @@ Ketiganya harus lolos tanpa peringatan. `Cargo.lock` ikut di-commit. Jangan comm
 
 | ID | Aturan | Dijaga oleh |
 |---|---|---|
-| K1 | Satu modul per domain di `src/<modul>/`: `mod.rs` (rute; khusus `auth` juga memuat hash Argon2 dan JWT), `handler.rs` (HTTP + SQL), `model.rs` (tipe baris DB, DTO, tipe JSON), dan `middleware.rs` (hanya `auth`). Hal lintas modul ada di `config.rs`, `database.rs`, `error.rs`, `util.rs`. Jangan menambah lapisan baru (service/repository) tanpa keputusan tim yang dicatat di `docs/keputusan-dan-backlog.md`. | review |
-| K2 | Modul `categories`, `products`, `orders` mengekspor dua router: `public()` dan `admin()`; rute admin **wajib** di `admin()`, dan `main.rs` memasang `require_admin` pada seluruhnya. Rute `auth` dipasang langsung di `main.rs` (`/auth/login` publik, `/auth/me` admin). | review |
+| K1 | Satu modul per domain di `src/<modul>/`: `mod.rs` (hanya deklarasi submodul + rute), `handler.rs` (HTTP + SQL), `model.rs` (tipe baris DB, DTO, tipe JSON). Modul `auth` menambah `middleware.rs`, `password.rs` (Argon2), dan `token.rs` (JWT). Hal lintas modul di akar `src/`: `main.rs` (hanya start/stop), `routes.rs` (susunan router + lapisan HTTP), `state.rs` (`AppState`), `config.rs`, `database.rs`, `error.rs`, `util.rs`. Jangan menambah lapisan baru (service/repository) tanpa keputusan tim yang dicatat di `docs/keputusan-dan-backlog.md`. | review |
+| K2 | Setiap modul rute (`auth`, `categories`, `products`, `orders`) mengekspor dua router: `public()` dan `admin()`; rute admin **wajib** di `admin()`. `routes.rs` memasang `require_admin` pada seluruh `admin()` dan menggabungkan semuanya di bawah `/api`; `/health` didaftarkan di sana. | review |
 | K3 | Nama kode (fungsi, tipe, variabel) bahasa Inggris, `snake_case`/`CamelCase`. Pesan ke pengguna dan komentar bahasa Indonesia. Kolom DB `snake_case`; JSON ke FE/CMS `camelCase` lewat `#[serde(rename_all = "camelCase")]`. | review |
 | K4 | Semua handler mengembalikan `AppResult<T>` dan memakai `?`. Error dibuat lewat `AppError` (`BadRequest`/`Unauthorized`/`NotFound`/`Conflict`/`TooBusy`/`TooLarge`/`Internal`). Jangan membuat bentuk respons error sendiri: klien membaca `{"message": "..."}`. Pengecualian yang diketahui ada di bagian 5. | review |
 | K5 | Pakai ulang yang ada sebelum menulis baru: `ApiJson`/`ApiPath`/`ApiQuery` (bukan `Json`/`Path`/`Query` mentah), `require_len`, `opt_len`, `non_negative`, `to_i32`, `slugify` di `util.rs`. Logika yang dipakai dua tempat dipindah ke `util.rs`. | review |
@@ -85,7 +85,7 @@ Salin ke deskripsi PR dan centang:
 - `orders::handler::create` melebihi batas K6; `GET /orders` tidak berbatas (S10, lihat D2).
 - Token admin 7 hari tanpa pencabutan (S9; lihat D3).
 - Respons yang bukan `{message}` (K4): 405 (metode salah) berbody kosong, 408 dari `TimeoutLayer` berbody kosong, `/api/health` mengembalikan `{status}`.
-- K7: literal lama belum jadi konstanta (`256 * 1024`, 50 barang, qty 1000, nama 100/alamat 500 pada pesanan, `Semaphore::new(2)`, `max_connections(5)`, dsb.).
+- K7: literal lama belum jadi konstanta (50 barang, qty 1000, nama 100/alamat 500 pada pesanan, `max_connections(5)`, dsb.).
 - K9/S14: belum ada infrastruktur test untuk jalur DB (`#[sqlx::test]` atau skrip uji); uji end-to-end masih manual di Postgres lokal.
 - S12: sebagian dependensi lama belum memakai `default-features = false` (argon2, axum, chrono, serde, serde_json, tracing, tracing-subscriber, jsonwebtoken, dotenvy).
 - `docs/skema-dasar-lokal.sql` adalah salinan struktur Neon per 18 Des 2026; bila skema Neon berubah di luar `migrations/`, salinan ini harus diperbarui.

@@ -1,7 +1,7 @@
 pub mod handler;
 pub mod model;
 
-use crate::AppState;
+use crate::state::AppState;
 use axum::{
     Router,
     routing::{get, post, put},

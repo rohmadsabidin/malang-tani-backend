@@ -1,7 +1,7 @@
 use super::model::{Category, CreateCategory, UpdateCategory};
 use crate::{
-    AppState,
     error::{AppError, AppResult},
+    state::AppState,
     util::{ApiJson, ApiPath, opt_len, require_len, slugify},
 };
 use axum::{Json, extract::State, http::StatusCode};

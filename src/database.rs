@@ -1,4 +1,4 @@
-use crate::auth::hash_password;
+use crate::auth::password::hash_password;
 use crate::config::AdminSeed;
 use crate::error::{AppError, AppResult};
 use sqlx::{PgPool, postgres::PgPoolOptions};

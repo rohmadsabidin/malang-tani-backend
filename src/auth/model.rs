@@ -1,6 +1,10 @@
 use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 
+/// Batas panjang isian login (dipakai juga untuk memvalidasi admin awal di config).
+pub const MAX_USERNAME: usize = 100;
+pub const MAX_PASSWORD: usize = 200;
+
 #[derive(Deserialize)]
 pub struct LoginRequest {
     pub username: String,

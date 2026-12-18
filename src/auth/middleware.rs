@@ -1,5 +1,5 @@
-use super::{model::Claims, verify_token};
-use crate::{AppState, error::AppError};
+use super::{model::Claims, token::verify_token};
+use crate::{error::AppError, state::AppState};
 use axum::{
     extract::{FromRequestParts, Request, State},
     http::{HeaderMap, header, request::Parts},
